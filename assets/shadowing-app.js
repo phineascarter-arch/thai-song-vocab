@@ -193,7 +193,7 @@
     state:state=>{
       const labels={listening:'示範播放',gap:'留白跟讀',recording:'錄下你的跟讀',idle:'準備練習',error:'播放中斷'};
       text('phaseLabel',(labels[state.phase]||state.phase)+(state.phase==='listening'?' · 第 '+state.iteration+' 次':''));
-      text('playButton',session.playing?'暫停':'開始跟讀');if($('playButton'))$('playButton').setAttribute('aria-pressed',String(session.playing));
+      text('playButton',session.playing?'Ⅱ 暫停':'▶ 開始跟讀');if($('playButton')){$('playButton').setAttribute('aria-pressed',String(session.playing));$('playButton').setAttribute('aria-label',session.playing?'暫停跟讀':'開始跟讀');}
       if($('phaseProgress')){$('phaseProgress').removeAttribute('value');if(state.phase==='idle'||state.phase==='error')$('phaseProgress').value=0;}
       if(state.error)status(state.error.message||state.error);
     },
@@ -238,7 +238,7 @@
     holder.classList.toggle('joined',!prefs.split);
     text('sentenceRoman',line.roman);text('sentenceZh',line.zh);text('sentenceLiteral',line.literal);text('sentenceReason',line.explanation);text('sentenceNote',[line.note,!data.audioBank?.[line.audioId]?'本句女聲暫缺；可看原曲並使用已有的單字音訊。':''].filter(Boolean).join(' '));
     hide('thaiWords',!prefs.thai||prefs.blind||prefs.reorder);hide('sentenceRoman',!prefs.roman||prefs.blind||prefs.reorder||(prefs.thai&&prefs.split));hide('sentenceZh',!prefs.zh||prefs.blind||prefs.reorder);hide('sentenceNote',prefs.blind||prefs.reorder);hide('sentenceExplanation',prefs.blind||prefs.reorder);
-    hide('wordDetail',true);text('starSentence',saved.stars.includes(String(line.id))?'★ 已收藏句子':'☆ 收藏句子');if($('starSentence'))$('starSentence').setAttribute('aria-pressed',String(saved.stars.includes(String(line.id))));
+    hide('wordDetail',true);text('starSentence',saved.stars.includes(String(line.id))?'★':'☆');if($('starSentence'))$('starSentence').setAttribute('aria-pressed',String(saved.stars.includes(String(line.id))));
     text('timingStatus',timingOK(line)?'已確認原曲 '+formatTime(line.start)+'–'+formatTime(line.end):'原曲時間未對齊；示範女聲可直接跟讀');
     if($('practiceSource'))$('practiceSource').value=prefs.source;
     text('sourceStatus',prefs.source==='video'?(timingOK(line)?'此句使用手動確認的原曲時間。':'此句未確認時間；請改用女聲，或先編輯時間。'):'固定女聲 Premwadee；逐字聲調與原曲唱腔可能不同。');

@@ -18,3 +18,6 @@ body.focus-active .page-header,body.focus-active .lesson-heading,body.focus-acti
 
 .sentence-translation{display:block;font-family:"Manrope","Segoe UI","Microsoft JhengHei",sans-serif;font-size:14px;line-height:24px;color:var(--muted);font-weight:400;margin-top:4px}
 #workspace.focus-mode #exitFocus{display:inline-flex;align-items:center;justify-content:center;position:fixed;right:24px;bottom:24px;z-index:100;min-height:44px;background:var(--surface-solid);border:1px solid var(--line);box-shadow:0 4px 16px #17283f22}
+
+/* Long lyric lines need the full list width; availability belongs below. */
+.sentence-item{grid-template-columns:24px minmax(0,1fr);gap:8px 12px}.sentence-item>.sentence-index{grid-column:1;grid-row:1}.sentence-item>.sentence-text{grid-column:2;grid-row:1}.sentence-item>.sentence-translation{grid-column:2;grid-row:2}.sentence-item>.sentence-time{grid-column:2;grid-row:3;justify-self:start}#starSentence{white-space:nowrap;font-size:24px;line-height:32px;flex:0 0 44px;width:44px;height:44px;padding:4px}

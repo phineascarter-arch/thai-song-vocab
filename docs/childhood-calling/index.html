@@ -26,6 +26,9 @@ body.focus-active .page-header,body.focus-active .lesson-heading,body.focus-acti
 
 .sentence-translation{display:block;font-family:"Manrope","Segoe UI","Microsoft JhengHei",sans-serif;font-size:14px;line-height:24px;color:var(--muted);font-weight:400;margin-top:4px}
 #workspace.focus-mode #exitFocus{display:inline-flex;align-items:center;justify-content:center;position:fixed;right:24px;bottom:24px;z-index:100;min-height:44px;background:var(--surface-solid);border:1px solid var(--line);box-shadow:0 4px 16px #17283f22}
+
+/* Long lyric lines need the full list width; availability belongs below. */
+.sentence-item{grid-template-columns:24px minmax(0,1fr);gap:8px 12px}.sentence-item>.sentence-index{grid-column:1;grid-row:1}.sentence-item>.sentence-text{grid-column:2;grid-row:1}.sentence-item>.sentence-translation{grid-column:2;grid-row:2}.sentence-item>.sentence-time{grid-column:2;grid-row:3;justify-self:start}#starSentence{white-space:nowrap;font-size:24px;line-height:32px;flex:0 0 44px;width:44px;height:44px;padding:4px}
 </style>
 </head>
 <body>
@@ -88,7 +91,7 @@ body.focus-active .page-header,body.focus-active .lesson-heading,body.focus-acti
     </section>
   </main>
 
-  <section id="gameSection" class="game-section panel" aria-labelledby="gameHeading"><div class="section-heading"><div><span class="eyebrow">A LITTLE LISTENING CHALLENGE</span><h2 id="gameHeading">聽得出來嗎？</h2><p class="muted">聽一個詞，找出對應的意思。把剛剛學過的聲音記住。</p></div><span class="game-badge" aria-hidden="true">ก → Aa</span></div><div class="game-setup"><label>練習範圍<select id="gameRange"><option value="all">全部單字</option><option value="current">目前句子</option><option value="favorites">收藏單字</option></select></label><label class="game-search-label">搜尋單字<input id="gameSearch" type="search" placeholder="泰文、拼音或中文"></label><button id="gameStart" class="blue-button" type="button">開始聽力小測驗 <span aria-hidden="true">→</span></button></div><div class="game-play"><p id="gameCount" class="small-label"></p><p id="gameQuestion" class="game-question" aria-live="polite">準備好後，按下開始。</p><audio id="gameAudio" hidden controls preload="none" aria-label="聽力題目發音"></audio><div id="gameOptions" class="game-options"></div><p id="gameFeedback" role="status" aria-live="polite"></p><div class="button-row"><button id="gameReplay" type="button" hidden>再聽一次</button><button id="gameSlow" type="button" hidden>慢速播放</button><button id="gameNext" class="blue-button" type="button" hidden>下一題 →</button><button id="gameBack" class="text-button" type="button" hidden>回到出處句子</button></div><p id="gameResult" role="status"></p></div></section>
+  <section id="gameSection" class="game-section panel" aria-labelledby="gameHeading"><div class="section-heading"><div><span class="eyebrow">A LITTLE LISTENING CHALLENGE</span><h2 id="gameHeading">聽得出來嗎？</h2><p class="muted">聽一個詞，選出對應的泰文。把剛剛學過的聲音記住。</p></div><span class="game-badge" aria-hidden="true">ก → Aa</span></div><div class="game-setup"><label>練習範圍<select id="gameRange"><option value="all">全部單字</option><option value="current">目前句子</option><option value="favorites">收藏單字</option></select></label><label class="game-search-label">搜尋單字<input id="gameSearch" type="search" placeholder="泰文、拼音或中文"></label><button id="gameStart" class="blue-button" type="button">開始聽力小測驗 <span aria-hidden="true">→</span></button></div><div class="game-play"><p id="gameCount" class="small-label"></p><p id="gameQuestion" class="game-question" aria-live="polite">準備好後，按下開始。</p><audio id="gameAudio" hidden controls preload="none" aria-label="聽力題目發音"></audio><div id="gameOptions" class="game-options"></div><p id="gameFeedback" role="status" aria-live="polite"></p><div class="button-row"><button id="gameReplay" type="button" hidden>再聽一次</button><button id="gameSlow" type="button" hidden>慢速播放</button><button id="gameNext" class="blue-button" type="button" hidden>下一題 →</button><button id="gameBack" class="text-button" type="button" hidden>回到出處句子</button></div><p id="gameResult" role="status"></p></div></section>
 
   <details id="practiceGuide" class="practice-guide panel"><summary>第一次練習？從這裡開始 <span aria-hidden="true">＋</span></summary><div class="guide-grid"><div><span class="step-number">01</span><h3>先聽，再看</h3><p>選一句，聽女聲示範。點泰語單字就能聽單字發音，並看拼音與意思。</p></div><div><span class="step-number">02</span><h3>留一點時間跟讀</h3><p>調整播放速度、重複次數和停頓。啟用錄音後，可以回聽自己的發音。</p></div><div><span class="step-number">03</span><h3>慢慢拿掉提示</h3><p>熟悉後試試盲聽、句子重組和聽力小測驗。收藏想再練的句子與單字。</p></div></div><p class="keyboard-guide"><kbd>Space</kbd> 播放／暫停 <kbd>←</kbd><kbd>→</kbd> 切換句子 <kbd>R</kbd> 重播 <kbd>F</kbd> 專注模式</p></details>
   <footer class="page-footer"><div><span class="footer-brand">泰語跟讀練習室</span><p>不急著唱整首歌。今天，多聽懂一句就好。</p></div><div class="footer-notes"><p id="timingNote"></p><p id="voiceNote">女聲為泰語語音示範，方便逐句練習，不是原唱音軌。</p><p id="backupNotice">練習紀錄儲存在這個瀏覽器。換裝置前，請先匯出備份。</p></div></footer>
@@ -348,7 +351,7 @@ body.focus-active .page-header,body.focus-active .lesson-heading,body.focus-acti
     state:state=>{
       const labels={listening:'示範播放',gap:'留白跟讀',recording:'錄下你的跟讀',idle:'準備練習',error:'播放中斷'};
       text('phaseLabel',(labels[state.phase]||state.phase)+(state.phase==='listening'?' · 第 '+state.iteration+' 次':''));
-      text('playButton',session.playing?'暫停':'開始跟讀');if($('playButton'))$('playButton').setAttribute('aria-pressed',String(session.playing));
+      text('playButton',session.playing?'Ⅱ 暫停':'▶ 開始跟讀');if($('playButton')){$('playButton').setAttribute('aria-pressed',String(session.playing));$('playButton').setAttribute('aria-label',session.playing?'暫停跟讀':'開始跟讀');}
       if($('phaseProgress')){$('phaseProgress').removeAttribute('value');if(state.phase==='idle'||state.phase==='error')$('phaseProgress').value=0;}
       if(state.error)status(state.error.message||state.error);
     },
@@ -393,7 +396,7 @@ body.focus-active .page-header,body.focus-active .lesson-heading,body.focus-acti
     holder.classList.toggle('joined',!prefs.split);
     text('sentenceRoman',line.roman);text('sentenceZh',line.zh);text('sentenceLiteral',line.literal);text('sentenceReason',line.explanation);text('sentenceNote',[line.note,!data.audioBank?.[line.audioId]?'本句女聲暫缺；可看原曲並使用已有的單字音訊。':''].filter(Boolean).join(' '));
     hide('thaiWords',!prefs.thai||prefs.blind||prefs.reorder);hide('sentenceRoman',!prefs.roman||prefs.blind||prefs.reorder||(prefs.thai&&prefs.split));hide('sentenceZh',!prefs.zh||prefs.blind||prefs.reorder);hide('sentenceNote',prefs.blind||prefs.reorder);hide('sentenceExplanation',prefs.blind||prefs.reorder);
-    hide('wordDetail',true);text('starSentence',saved.stars.includes(String(line.id))?'★ 已收藏句子':'☆ 收藏句子');if($('starSentence'))$('starSentence').setAttribute('aria-pressed',String(saved.stars.includes(String(line.id))));
+    hide('wordDetail',true);text('starSentence',saved.stars.includes(String(line.id))?'★':'☆');if($('starSentence'))$('starSentence').setAttribute('aria-pressed',String(saved.stars.includes(String(line.id))));
     text('timingStatus',timingOK(line)?'已確認原曲 '+formatTime(line.start)+'–'+formatTime(line.end):'原曲時間未對齊；示範女聲可直接跟讀');
     if($('practiceSource'))$('practiceSource').value=prefs.source;
     text('sourceStatus',prefs.source==='video'?(timingOK(line)?'此句使用手動確認的原曲時間。':'此句未確認時間；請改用女聲，或先編輯時間。'):'固定女聲 Premwadee；逐字聲調與原曲唱腔可能不同。');
