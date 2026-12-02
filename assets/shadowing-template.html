@@ -50,6 +50,8 @@
     </aside>
 
     <section class="player-controls panel" aria-label="跟讀播放控制">
+      <div class="source-toolbar"><span class="small-label">跟讀音源</span><div class="source-switch" role="group" aria-label="選擇跟讀音源"><button id="sourceVideo" type="button" aria-pressed="true">原曲逐句</button><button id="sourceVoice" type="button" aria-pressed="false">女聲示範</button></div><span id="activeSourceLabel" class="source-description"></span></div>
+      <p id="syncStatus" class="sync-status" role="status" aria-live="polite">準備連接影片與歌詞時間…</p>
       <div class="transport"><div class="transport-side"><button id="replayButton" class="icon-button" type="button" aria-label="重播當句" title="重播當句 · R">↺</button><span class="desktop-hint">重播當句</span></div><div class="transport-center"><button id="previousButton" class="icon-button" type="button" aria-label="上一句" title="上一句 · ←">❮</button><button id="playButton" class="play-button" type="button" aria-label="開始跟讀">▶ <span>開始跟讀</span></button><button id="nextButton" class="icon-button" type="button" aria-label="下一句" title="下一句 · →">❯</button></div><div class="transport-side transport-right"><button id="fullscreenButton" class="icon-button" type="button" aria-label="進入專注全螢幕" title="專注模式 · F">⛶</button><button id="exitFocus" type="button" hidden>離開專注</button></div></div>
       <div class="phase-strip"><span class="status-dot" aria-hidden="true"></span><span id="phaseLabel" role="status" aria-live="polite">準備好了，聽一句，跟一句。</span><progress id="phaseProgress" value="0" max="1" aria-label="目前跟讀階段進度"></progress></div>
       <div class="settings-grid">

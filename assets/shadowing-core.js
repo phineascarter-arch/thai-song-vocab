@@ -2,6 +2,8 @@
 (()=>{
   'use strict';
   const validTiming=t=>!!t&&t.verified===true&&typeof t.start==='number'&&Number.isFinite(t.start)&&t.start>=0&&typeof t.end==='number'&&Number.isFinite(t.end)&&t.end>t.start;
+  const playableTiming=(line,videoId)=>!!line&&Number.isFinite(line.start)&&Number.isFinite(line.end)&&line.start>=0&&line.end>line.start&&(!line.timingSourceVideoId||line.timingSourceVideoId===videoId)&&(line.timingVerified===true||line.timingKind==='caption-reference'&&!!videoId&&line.timingSourceVideoId===videoId);
+  const lineAtTime=(lines,time,videoId)=>Number.isFinite(time)?lines.findIndex(line=>playableTiming(line,videoId)&&time>=line.start&&time<line.end):-1;
   const correctOrder=(order,length)=>Array.isArray(order)&&order.length===length&&order.every((v,i)=>v===i);
   class Session {
     constructor(count,settings,hooks){
@@ -53,5 +55,5 @@
       }
     }
   }
-  globalThis.ShadowCore={Session,validTiming,correctOrder};
+  globalThis.ShadowCore={Session,validTiming,playableTiming,lineAtTime,correctOrder};
 })();

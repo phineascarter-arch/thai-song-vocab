@@ -1,7 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
-const corePath='outputs/thai-song-vocab/assets/shadowing-core.js';
+const corePath=require('node:path').join(__dirname,'../assets/shadowing-core.js');
 function getCore(){assert.ok(fs.existsSync(corePath),'shadowing session engine has not been implemented');let ctx={globalThis:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(corePath,'utf8'),ctx);return ctx.globalThis.ShadowCore;}
 test('repeats each line then stops without wrapping',async()=>{let C=getCore(),heard=[],marked=[];let s=new C.Session(2,{repeat:2,gap:1,after:'next'},{listen:async i=>{heard.push(i);return 2},gap:async d=>assert.equal(d,2),record:async()=>{},cancel(){},state(){},practiced:i=>marked.push(i)});await s.start(0);assert.deepEqual(heard,[0,0,1,1]);assert.deepEqual(marked,[0,1]);assert.equal(s.playing,false)});
 test('cancellation during a gap never starts the next line',async()=>{let C=getCore(),heard=[],release;let s=new C.Session(2,{repeat:2,gap:1,after:'next'},{listen:async i=>{heard.push(i);return 1},gap:()=>new Promise(r=>release=r),cancel(){release?.()},state(){},practiced(){}});let run=s.start(0);await new Promise(r=>setImmediate(r));s.pause();await run;assert.deepEqual(heard,[0]);assert.equal(s.playing,false)});

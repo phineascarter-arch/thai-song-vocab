@@ -123,6 +123,8 @@ def notes_and_csv(data):
     for i, row in enumerate(data["lines"], 1):
         notes.extend([f"## {i}. {row['thai']}", row["roman"], f"自然翻譯：{row['zh']}",
                       f"貼近原句：{row['literal']}", f"為什麼這樣翻：{row['explanation']}"])
+        if row.get("timingVerified") and isinstance(row.get("start"), (float, int)) and isinstance(row.get("end"), (float, int)):
+            notes.append(f"官方泰文字幕定位：{row['start']:.3f}–{row['end']:.3f} 秒；逐句而非逐字同步。")
         notes.extend(f"- {w['thai']}（{w['romanization']}）：{w['meaning']}；{w.get('role', '')}" for w in row["words"])
         if row.get("note"):
             notes.append(row["note"])
@@ -150,7 +152,9 @@ def build(data, cache, output):
     missing_words = sum(w not in data["audioBank"] for w in unique_words)
     data["audioAvailability"] = {"missingLines": missing_lines, "totalLines": len(data["lines"]), "missingWords": missing_words, "totalWords": len(unique_words)}
     if missing_lines or missing_words:
-        data["sourceNote"] = data.get("sourceNote", "") + f"。翻譯與逐詞拆解完整；語音服務中斷，目前 {missing_lines} 句及 {missing_words} 種詞塊女聲待補，可看原曲及使用已有音訊。"
+        timed = all(r.get("timingVerified") and isinstance(r.get("start"), (float, int)) and isinstance(r.get("end"), (float, int)) for r in data["lines"])
+        available_source = "可切換原曲逐句跟讀" if timed and data.get("videoId") else "可看原曲及使用已有音訊"
+        data["sourceNote"] = data.get("sourceNote", "") + f"。翻譯與逐詞拆解完整；語音服務中斷，目前 {missing_lines} 句及 {missing_words} 種詞塊女聲待補，{available_source}。"
     data["notes"], data["csv"] = notes_and_csv(data)
     template = (ROOT / "assets/shadowing-template.html").read_text(encoding="utf-8-sig")
     replacements = {
