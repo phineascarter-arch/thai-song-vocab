@@ -429,9 +429,14 @@
   videoWatch=setInterval(()=>{
     if(!videoReady||!video)return;
     try{
-      const position=video.getCurrentTime(),changed=lastVideoPosition!==null&&Math.abs(position-lastVideoPosition)>0.5;
+      const position=video.getCurrentTime();
+      let changed=lastVideoPosition!==null&&Math.abs(position-lastVideoPosition)>0.5;
       lastVideoPosition=position;
-      if(passiveSeekTarget!==null){if(Math.abs(position-passiveSeekTarget)<0.5||Date.now()>passiveSeekUntil)passiveSeekTarget=null;else return;}
+      if(passiveSeekTarget!==null){
+        if(Math.abs(position-passiveSeekTarget)<0.5)passiveSeekTarget=null;
+        else if(Date.now()>passiveSeekUntil){passiveSeekTarget=null;changed=true;}
+        else return;
+      }
       if(!changed||session.playing||managedAudio||manualRecording||video.getPlayerState()!==2||prefs.source!=='video')return;
       const at=timedIndex(position);
       if(at>=0&&at!==current){current=at;wordIndex=null;renderCurrent();renderList();}

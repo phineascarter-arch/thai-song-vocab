@@ -432,7 +432,7 @@ body.focus-active .page-header,body.focus-active .lesson-heading,body.focus-acti
   }
   function stopCapture() {recordSerial++;if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(_){}}if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}}
   const session=new ShadowCore.Session(data.lines.length,settings,{
-    listen:async index=>{const changed=current!==index;current=index;if(changed){wordIndex=null;renderCurrent();}renderList();status(prefs.source==='video'?'原曲片段播放中':'Premwadee 女聲示範中');return prefs.source==='video'?playVideoLine(effective(index)):playAudio($('practiceAudio'),effective(index).audioId,prefs.speed);},
+    listen:async index=>{const changed=current!==index;current=index;if(changed){wordIndex=null;renderCurrent();}renderList();status(prefs.source==='video'?'原曲片段播放中 · '+sourceInfo():'Premwadee 女聲示範中');return prefs.source==='video'?playVideoLine(effective(index)):playAudio($('practiceAudio'),effective(index).audioId,prefs.speed);},
     gap:seconds=>wait(seconds),record:seconds=>capture(seconds),cancel:cancelWork,
     state:state=>{
       const labels={listening:'示範播放',gap:'留白跟讀',recording:'錄下你的跟讀',idle:'準備練習',error:'播放中斷'};
@@ -593,9 +593,14 @@ body.focus-active .page-header,body.focus-active .lesson-heading,body.focus-acti
   videoWatch=setInterval(()=>{
     if(!videoReady||!video)return;
     try{
-      const position=video.getCurrentTime(),changed=lastVideoPosition!==null&&Math.abs(position-lastVideoPosition)>0.5;
+      const position=video.getCurrentTime();
+      let changed=lastVideoPosition!==null&&Math.abs(position-lastVideoPosition)>0.5;
       lastVideoPosition=position;
-      if(passiveSeekTarget!==null){if(Math.abs(position-passiveSeekTarget)<0.5||Date.now()>passiveSeekUntil)passiveSeekTarget=null;else return;}
+      if(passiveSeekTarget!==null){
+        if(Math.abs(position-passiveSeekTarget)<0.5)passiveSeekTarget=null;
+        else if(Date.now()>passiveSeekUntil){passiveSeekTarget=null;changed=true;}
+        else return;
+      }
       if(!changed||session.playing||managedAudio||manualRecording||video.getPlayerState()!==2||prefs.source!=='video')return;
       const at=timedIndex(position);
       if(at>=0&&at!==current){current=at;wordIndex=null;renderCurrent();renderList();}

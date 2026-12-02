@@ -14,7 +14,8 @@ function harness(preferences,options={}){
   const lines=options.lines||[0,1].map(i=>({id:String(i),thai:'ไทย'+i,roman:'thai',zh:'中文',words:[],start:10+i*10,end:15+i*10,timingVerified:false,timingKind:'caption-reference',timingSourceVideoId:'abcdefghijk'}));
   get('lessonData').textContent=JSON.stringify({id:'test',videoId:'abcdefghijk',lines,audioBank:{}});
   const intervals=new Map(),pauseEvents=[];const gapButton=new Element();gapButton.dataset={setting:'gap',value:'0'};let timerId=0,player,storage=preferences?JSON.stringify({schemaVersion:1,lessonId:'test',practiced:[],stars:[],words:[],edits:{},preferences}):null;
-  const sandbox={console,DOMException,URL,Blob,Math,Date,JSON,Number,Set,Promise,navigator:{},localStorage:{getItem:()=>storage,setItem:(k,v)=>storage=v},setTimeout:()=>++timerId,clearTimeout(){},setInterval:f=>{intervals.set(++timerId,f);return timerId;},clearInterval:i=>intervals.delete(i),document:{getElementById:get,createElement:()=>new Element(),querySelector:()=>null,querySelectorAll:q=>q==='[data-setting]'?[gapButton]:[],documentElement:new Element(),body:new Element(),head:new Element(),addEventListener(){}},window:{addEventListener(){}},YT:{Player:function(id,opts){player={position:0,state:-1,seeks:[],pauses:0,opts,setPlaybackRate(){},seekTo(t){this.seeks.push(t);},playVideo(){this.state=1;opts.events.onStateChange({data:1});},pauseVideo(){const was=this.state;this.state=2;this.pauses++;if(was===1||was===3){if(options.queuePause)pauseEvents.push(()=>opts.events.onStateChange({data:2}));else opts.events.onStateChange({data:2});}},getCurrentTime(){return this.position;},getPlayerState(){return this.state;},destroy(){}};if(!options.deferReady)queueMicrotask(()=>opts.events.onReady());return player;}}};
+  let clock=Date.now();class TestDate extends Date {static now(){return clock;}}
+  const sandbox={console,DOMException,URL,Blob,Math,Date:TestDate,JSON,Number,Set,Promise,navigator:{},localStorage:{getItem:()=>storage,setItem:(k,v)=>storage=v},setTimeout:()=>++timerId,clearTimeout(){},setInterval:f=>{intervals.set(++timerId,f);return timerId;},clearInterval:i=>intervals.delete(i),document:{getElementById:get,createElement:()=>new Element(),querySelector:()=>null,querySelectorAll:q=>q==='[data-setting]'?[gapButton]:[],documentElement:new Element(),body:new Element(),head:new Element(),addEventListener(){}},window:{addEventListener(){}},YT:{Player:function(id,opts){player={position:0,state:-1,seeks:[],pauses:0,opts,setPlaybackRate(){},seekTo(t){this.seeks.push(t);},playVideo(){this.state=1;opts.events.onStateChange({data:1});},pauseVideo(){const was=this.state;this.state=2;this.pauses++;if(was===1||was===3){if(options.queuePause)pauseEvents.push(()=>opts.events.onStateChange({data:2}));else opts.events.onStateChange({data:2});}},getCurrentTime(){return this.position;},getPlayerState(){return this.state;},destroy(){}};if(!options.deferReady)queueMicrotask(()=>opts.events.onReady());return player;}}};
   const recorders=[];
   if(options.recording){
     sandbox.navigator.mediaDevices={getUserMedia:async()=>({getTracks:()=>[{stop(){}}]})};
@@ -27,7 +28,7 @@ function harness(preferences,options={}){
     };
   }
   sandbox.globalThis=sandbox;vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(base,'shadowing-core.js'),'utf8'),sandbox);vm.runInContext(fs.readFileSync(path.join(base,'shadowing-app.js'),'utf8'),sandbox);
-  return {recorders,gapZero:()=>gapButton.emit('click'),deliverPause:()=>{for(const f of pauseEvents.splice(0))f();},get,player:()=>player,tick:()=>{for(const f of [...intervals.values()])f();},flush:()=>new Promise(r=>setImmediate(r)),prefs:()=>JSON.parse(storage).preferences};
+  return {advanceClock:ms=>clock+=ms,recorders,gapZero:()=>gapButton.emit('click'),deliverPause:()=>{for(const f of pauseEvents.splice(0))f();},get,player:()=>player,tick:()=>{for(const f of [...intervals.values()])f();},flush:()=>new Promise(r=>setImmediate(r)),prefs:()=>JSON.parse(storage).preferences};
 }
 (async()=>{
   const h=harness({source:'voice'});await h.flush();
@@ -62,6 +63,10 @@ function harness(preferences,options={}){
   assert.ok(loading.get('syncStatus').textContent.includes('再次點按'),'ready after delayed load asks for new gesture');
   loading.get('playButton').emit('click');await loading.flush();
   assert.equal(loading.player().seeks.at(-1),10);
+  const pendingSeek=harness();await pendingSeek.flush();pendingSeek.player().state=2;pendingSeek.player().position=10.2;pendingSeek.tick();
+  pendingSeek.get('nextButton').emit('click');pendingSeek.tick();pendingSeek.player().position=10.5;pendingSeek.tick();
+  pendingSeek.advanceClock(2100);pendingSeek.tick();await pendingSeek.flush();
+  assert.ok(pendingSeek.get('sentenceNumber').textContent.startsWith('第 1'),'expired pending seek reconciles final paused position without another movement');
   const rapid=harness(null,{queuePause:true});await rapid.flush();rapid.gapZero();
   rapid.get('playButton').emit('click');await rapid.flush();rapid.player().position=10.1;rapid.tick();rapid.player().position=14.96;rapid.tick();await rapid.flush();
   assert.equal(rapid.player().seeks.length,2,'zero-gap repeat starts second clip');
