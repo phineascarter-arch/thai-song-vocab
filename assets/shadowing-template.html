@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#edf2f8">
+  <meta name="description" content="泰語歌曲逐句跟讀：女聲示範、單字發音、循環播放與本機錄音。">
+  <title>__TITLE__ · 泰語跟讀練習室</title>
+  <style>__CSS__</style>
+</head>
+<body>
+<a class="skip-link" href="#workspace">跳到跟讀練習</a>
+<div class="app-shell">
+  <header class="page-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ก</span><div><span class="eyebrow">THAI SHADOWING</span><span class="brand-name">泰語跟讀練習室</span></div></div>
+    <nav class="header-actions" aria-label="課程工具">
+      <a id="otherLessons" class="quiet-link" href="../">其他歌曲</a>
+      <button id="themeButton" class="icon-button" type="button" aria-label="切換明暗外觀" title="切換明暗外觀">◐</button>
+      <details class="utility-menu"><summary>匯出與備份 <span aria-hidden="true">⌄</span></summary><div class="utility-items">
+        <button id="downloadNotes" type="button">下載學習筆記</button><button id="downloadCsv" type="button">下載 Anki 詞卡</button>
+        <button id="exportProgress" type="button">匯出練習紀錄</button><button id="importProgressButton" type="button">匯入練習紀錄</button>
+        <input id="importProgress" type="file" accept="application/json,.json" hidden>
+      </div></details>
+    </nav>
+  </header>
+
+  <div class="lesson-heading"><div><div class="eyebrow">LISTEN. REPEAT. FIND YOUR RHYTHM.</div><h1 id="lessonTitle">__TITLE__</h1><p id="lessonSubtitle">跟著聲音，一句一句練習泰語。</p></div><a id="sourceLink" class="source-link" target="_blank" rel="noopener noreferrer">觀看原曲 <span aria-hidden="true">↗</span></a></div>
+  <p id="lessonNotice" class="notice" role="status">點選播放開始練習。原曲時間尚未對齊時，請使用女聲示範。</p>
+
+  <main id="workspace" class="workspace">
+    <section id="studyPanel" class="study-panel panel" aria-label="影片與當句練習">
+      <div class="video-wrap"><div id="videoMount" class="video-mount"><div class="video-placeholder"><span class="video-symbol" aria-hidden="true">▶</span><span>讓音樂帶你走進泰語</span><span class="video-hint">原曲影片由 YouTube 提供</span></div></div><button id="loadVideo" class="video-load" type="button">載入原曲影片</button></div>
+      <article class="caption-card" aria-label="目前句子">
+        <div class="caption-topline"><span id="sentenceNumber" class="pill">第 1 句</span><div class="caption-actions"><button id="starSentence" class="icon-button" type="button" aria-label="收藏目前句子" aria-pressed="false" title="收藏句子">☆</button><button id="editButton" class="text-button" type="button">編輯翻譯</button></div></div>
+        <div id="thaiWords" class="thai-words" lang="th" aria-label="點選泰語單字聽發音"></div>
+        <p id="sentenceRoman" class="sentence-roman"></p><p id="sentenceZh" class="sentence-zh"></p><p id="sentenceNote" class="sentence-note"></p>
+        <details id="sentenceExplanation" class="sentence-explanation"><summary>看直譯與句子拆解 <span aria-hidden="true">⌄</span></summary><div><p class="small-label">貼近原文</p><p id="sentenceLiteral"></p><p class="small-label">為什麼這樣說</p><p id="sentenceReason"></p></div></details>
+        <section id="wordDetail" class="word-detail" aria-label="單字說明" hidden><button id="wordClose" class="icon-button word-close" type="button" aria-label="關閉單字說明">×</button><div class="word-detail-heading"><strong id="wordTitle" lang="th"></strong><span id="wordRoman"></span></div><p id="wordMeaning"></p><div class="word-meta"><span id="wordRole"></span><span id="wordBase"></span></div><div class="button-row"><button id="wordPlay" class="blue-button" type="button">聽單字發音</button><button id="favoriteWord" type="button" aria-pressed="false">☆ 收藏單字</button></div></section>
+        <section id="reorderPanel" class="reorder-panel" aria-label="句子重組練習" hidden><p class="small-label">依聽到的順序，點選詞語重組句子</p><div id="reorderAnswer" class="reorder-answer" aria-label="你的排列"></div><div id="reorderChoices" class="reorder-choices" aria-label="可選詞語"></div><div class="button-row"><button id="reorderCheck" class="blue-button" type="button">檢查答案</button><button id="reorderReset" type="button">重新排列</button><button id="reorderReveal" class="text-button" type="button">顯示答案</button></div><p id="reorderFeedback" role="status"></p></section>
+      </article>
+    </section>
+
+    <aside id="sentencePanel" class="sentence-panel panel" aria-label="句子清單">
+      <div class="list-heading"><div><span class="eyebrow">YOUR PRACTICE</span><h2>逐句練習</h2></div><button id="foldList" class="icon-button" type="button" aria-expanded="true" aria-controls="sentenceList" aria-label="收合句子清單">⌃</button></div>
+      <div class="list-progress"><div><span>已練習</span><strong id="practiceCount">0 句</strong></div><progress id="practiceProgress" value="0" max="1" aria-label="句子練習進度"></progress></div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="sentenceSearch" type="search" placeholder="搜尋句子或中文翻譯" aria-label="搜尋句子或中文翻譯"></label>
+      <div class="list-tabs" role="group" aria-label="句子篩選"><button id="listAll" type="button" aria-pressed="true">全部句子</button><button id="listStars" type="button" aria-pressed="false">☆ 我的收藏</button></div>
+      <ol id="sentenceList" class="sentence-list" aria-label="選擇練習句子"></ol>
+      <p class="list-footnote">點選句子，從你想練的地方開始。</p>
+    </aside>
+
+    <section class="player-controls panel" aria-label="跟讀播放控制">
+      <div class="transport"><div class="transport-side"><button id="replayButton" class="icon-button" type="button" aria-label="重播當句" title="重播當句 · R">↺</button><span class="desktop-hint">重播當句</span></div><div class="transport-center"><button id="previousButton" class="icon-button" type="button" aria-label="上一句" title="上一句 · ←">❮</button><button id="playButton" class="play-button" type="button" aria-label="開始跟讀">▶ <span>開始跟讀</span></button><button id="nextButton" class="icon-button" type="button" aria-label="下一句" title="下一句 · →">❯</button></div><div class="transport-side transport-right"><button id="fullscreenButton" class="icon-button" type="button" aria-label="進入專注全螢幕" title="專注模式 · F">⛶</button><button id="exitFocus" type="button" hidden>離開專注</button></div></div>
+      <div class="phase-strip"><span class="status-dot" aria-hidden="true"></span><span id="phaseLabel" role="status" aria-live="polite">準備好了，聽一句，跟一句。</span><progress id="phaseProgress" value="0" max="1" aria-label="目前跟讀階段進度"></progress></div>
+      <div class="settings-grid">
+        <fieldset><legend>播放速度 <span>Speed</span></legend><div class="segmented"><button data-setting="speed" data-value="0.5" type="button" aria-pressed="false">0.5×</button><button data-setting="speed" data-value="0.75" type="button" aria-pressed="false">0.75×</button><button data-setting="speed" data-value="1" type="button" aria-pressed="true">1×</button><button data-setting="speed" data-value="1.25" type="button" aria-pressed="false">1.25×</button></div></fieldset>
+        <fieldset><legend>每句重複 <span>Repeat</span></legend><div class="segmented"><button data-setting="repeat" data-value="1" type="button" aria-pressed="false">1</button><button data-setting="repeat" data-value="2" type="button" aria-pressed="true">2</button><button data-setting="repeat" data-value="3" type="button" aria-pressed="false">3</button><button data-setting="repeat" data-value="5" type="button" aria-pressed="false">5</button><button data-setting="repeat" data-value="0" type="button" aria-label="無限重複" aria-pressed="false">∞</button></div></fieldset>
+        <fieldset><legend>跟讀停頓 <span>Gap</span></legend><div class="segmented"><button data-setting="gap" data-value="0" type="button" aria-pressed="false">不停</button><button data-setting="gap" data-value="1" type="button" aria-pressed="true">1×</button><button data-setting="gap" data-value="1.5" type="button" aria-pressed="false">1.5×</button><button data-setting="gap" data-value="2" type="button" aria-pressed="false">2×</button><button data-setting="gap" data-value="3" type="button" aria-pressed="false">3×</button></div></fieldset>
+        <fieldset><legend>練完這一句 <span>After practice</span></legend><div class="segmented"><button data-setting="after" data-value="next" type="button" aria-pressed="true">下一句</button><button data-setting="after" data-value="loop" type="button" aria-pressed="false">循環</button><button data-setting="after" data-value="stop" type="button" aria-pressed="false">停止</button></div></fieldset>
+      </div>
+      <div class="display-settings"><span class="small-label">字幕顯示</span><div class="toggle-row"><button data-toggle="thai" type="button" aria-pressed="true">泰文</button><button data-toggle="roman" type="button" aria-pressed="true">羅馬拼音</button><button data-toggle="zh" type="button" aria-pressed="true">中文翻譯</button><button data-toggle="split" type="button" aria-pressed="true">逐詞拆解</button><button data-toggle="blind" type="button" aria-pressed="false">盲聽模式</button><button data-toggle="reorder" type="button" aria-pressed="false">句子重組</button></div></div>
+      <details id="advancedSettings" class="advanced-settings"><summary>更多練習設定 <span>音源、錄音、字幕與時間校正</span><b aria-hidden="true">＋</b></summary><div class="advanced-content">
+        <section class="setting-section"><h3>練習音源</h3><div class="form-row"><label for="practiceSource">跟讀聲音</label><select id="practiceSource"><option value="voice">泰語女聲示範</option><option value="video">原曲影片（需先校正時間）</option></select></div><p id="sourceStatus" class="muted" role="status">女聲逐句示範可直接播放。</p><audio id="practiceAudio" hidden controls preload="none" aria-label="目前句子或單字的女聲示範"></audio><p id="audioStatus" class="muted" role="status"></p></section>
+        <section class="setting-section"><h3>聽完，錄下自己的聲音</h3><div class="button-row"><button id="enableRecording" type="button" aria-pressed="false">啟用跟讀錄音</button><button id="disableRecording" type="button" hidden>關閉跟讀錄音</button></div><fieldset id="recordLengthGroup"><legend>錄音時間為示範的</legend><div class="segmented"><button data-setting="recordRatio" data-value="1.5" type="button" aria-pressed="false">1.5 倍</button><button data-setting="recordRatio" data-value="2" type="button" aria-pressed="true">2 倍</button><button data-setting="recordRatio" data-value="3" type="button" aria-pressed="false">3 倍</button><button data-setting="recordRatio" data-value="5" type="button" aria-pressed="false">5 倍</button></div></fieldset><p id="recordingNote" class="muted" role="status">按下啟用後才會詢問麥克風權限。錄音只留在本機，不評分。</p><div class="button-row"><button id="manualRecord" type="button">● 手動錄音</button><button id="stopRecording" type="button" disabled>停止錄音</button><a id="downloadRecording" class="button-link" hidden download>下載這次錄音</a></div><audio id="recordedAudio" hidden controls preload="none" aria-label="你的跟讀錄音"></audio></section>
+        <section class="setting-section"><h3>字幕外觀</h3><div class="appearance-grid"><label>泰文字級<select id="fontSize"><option value="30">30 · 適中</option><option value="36" selected>36 · 清楚</option><option value="48">48 · 放大</option></select></label><label>字幕色彩<select id="captionColor"><option value="default">深海藍</option><option value="blue">亮藍</option><option value="green">森林綠</option></select></label><label>泰文字體<select id="fontFamily"><option value="system">系統字體</option><option value="serif">襯線字體</option></select></label></div><button id="resetAppearance" class="text-button" type="button">還原字幕外觀</button></section>
+        <section class="setting-section"><h3>原曲時間校正</h3><p id="timingStatus" class="muted" role="status">未對齊。女聲示範不需要原曲時間。</p><div class="button-row"><button id="earlyButton" type="button">句首提早 0.3 秒</button><button id="lateButton" type="button">句尾延長 0.5 秒</button></div><p class="muted">用「編輯翻譯」輸入起訖秒數，確認對齊後才啟用原曲逐句播放。</p></section>
+      </div></details>
+    </section>
+  </main>
+
+  <section id="gameSection" class="game-section panel" aria-labelledby="gameHeading"><div class="section-heading"><div><span class="eyebrow">A LITTLE LISTENING CHALLENGE</span><h2 id="gameHeading">聽得出來嗎？</h2><p class="muted">聽一個詞，找出對應的意思。把剛剛學過的聲音記住。</p></div><span class="game-badge" aria-hidden="true">ก → Aa</span></div><div class="game-setup"><label>練習範圍<select id="gameRange"><option value="all">全部單字</option><option value="current">目前句子</option><option value="favorites">收藏單字</option></select></label><label class="game-search-label">搜尋單字<input id="gameSearch" type="search" placeholder="泰文、拼音或中文"></label><button id="gameStart" class="blue-button" type="button">開始聽力小測驗 <span aria-hidden="true">→</span></button></div><div class="game-play"><p id="gameCount" class="small-label"></p><p id="gameQuestion" class="game-question" aria-live="polite">準備好後，按下開始。</p><audio id="gameAudio" hidden controls preload="none" aria-label="聽力題目發音"></audio><div id="gameOptions" class="game-options"></div><p id="gameFeedback" role="status" aria-live="polite"></p><div class="button-row"><button id="gameReplay" type="button" hidden>再聽一次</button><button id="gameSlow" type="button" hidden>慢速播放</button><button id="gameNext" class="blue-button" type="button" hidden>下一題 →</button><button id="gameBack" class="text-button" type="button" hidden>回到出處句子</button></div><p id="gameResult" role="status"></p></div></section>
+
+  <details id="practiceGuide" class="practice-guide panel"><summary>第一次練習？從這裡開始 <span aria-hidden="true">＋</span></summary><div class="guide-grid"><div><span class="step-number">01</span><h3>先聽，再看</h3><p>選一句，聽女聲示範。點泰語單字就能聽單字發音，並看拼音與意思。</p></div><div><span class="step-number">02</span><h3>留一點時間跟讀</h3><p>調整播放速度、重複次數和停頓。啟用錄音後，可以回聽自己的發音。</p></div><div><span class="step-number">03</span><h3>慢慢拿掉提示</h3><p>熟悉後試試盲聽、句子重組和聽力小測驗。收藏想再練的句子與單字。</p></div></div><p class="keyboard-guide"><kbd>Space</kbd> 播放／暫停 <kbd>←</kbd><kbd>→</kbd> 切換句子 <kbd>R</kbd> 重播 <kbd>F</kbd> 專注模式</p></details>
+  <footer class="page-footer"><div><span class="footer-brand">泰語跟讀練習室</span><p>不急著唱整首歌。今天，多聽懂一句就好。</p></div><div class="footer-notes"><p id="timingNote"></p><p id="voiceNote">女聲為泰語語音示範，方便逐句練習，不是原唱音軌。</p><p id="backupNotice">練習紀錄儲存在這個瀏覽器。換裝置前，請先匯出備份。</p></div></footer>
+</div>
+<dialog id="editDialog" aria-labelledby="editHeading"><form id="editForm"><div class="dialog-heading"><div><span class="eyebrow">LOCAL CORRECTIONS</span><h2 id="editHeading">調整這一句</h2></div><button id="cancelEdit" class="icon-button" type="button" aria-label="取消並關閉編輯">×</button></div><p class="muted">修改只儲存在這個瀏覽器。泰文與示範音訊維持對應。</p><label>泰文原句<textarea id="editThai" lang="th" readonly rows="2"></textarea></label><label>中文翻譯<textarea id="editZh" rows="3"></textarea></label><div class="time-fields"><label>原曲起點（秒）<input id="editStart" type="number" min="0" step="0.01" inputmode="decimal" placeholder="未對齊"></label><label>原曲終點（秒）<input id="editEnd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="未對齊"></label></div><label class="checkbox-label"><input id="verifyTiming" type="checkbox"> 我已播放確認，這段時間對應目前句子</label><p id="editError" class="error-text" role="alert"></p><div class="dialog-actions"><button id="clearTiming" class="text-button" type="button">清除時間對齊</button><button id="saveEdit" class="blue-button" type="submit">儲存修改</button></div></form></dialog>
+<script id="lessonData" type="application/json">__DATA__</script>
+<script>__CORE__</script>
+<script>__APP__</script>
+</body>
+</html>

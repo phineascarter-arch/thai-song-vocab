@@ -100,3 +100,12 @@ references/voice.md            固定女聲、MP3 產製與 iPhone 播放
 - [ใจให้ไป — BIG 3 featuring แอ๊ป ธิดาศิริ](https://phineascarter-arch.github.io/thai-song-vocab/jai-hai-pai/)
 
 兩首皆提供逐句翻譯、羅馬拼音、每句與每詞女聲、慢速重聽和聽音選詞。遊戲從逐詞拆解抽題，可按段落、目前句或搜尋篩選，作答後顯示拼音與中文並跳回原句。
+
+
+## 影片跟讀學習室
+
+[ลำนำสายลม（Childhood Calling）— ASIA7](https://phineascarter-arch.github.io/thai-song-vocab/childhood-calling/) 採影片與句子清單雙欄，手機上下排列；提供逐詞拼音、詞義與女聲、變速、重複播放、按句長停頓、盲聽、詞塊重組及聽音選詞。錄音需由使用者按啟用，僅留在本機，不上傳或自動評分。
+
+原唱同步與女聲跟讀分開：沒有核對泰文起迄時間時，使用內嵌女聲；官方影片仍可獨立播放。編輯器可保存本機翻譯與時間修正，手動確認後才啟用該句原唱循環。其他語言字幕的時間不可冒充泰文同步。
+
+後續製作請依 `references/shadowing-player.md` 準備已校對 JSON，再用 `scripts/build_shadowing.py` 產出獨立 HTML、筆記與 CSV。播放器來源在 `assets/shadowing-*`，不依賴這次工作區檔案；語音產製需另有 edge-tts 與網路，播放已嵌入 MP3 則不需即時語音服務。
